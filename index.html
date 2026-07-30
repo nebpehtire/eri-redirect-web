@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirigiendo…</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+    // ¿iOS? Incluye el caso del iPad moderno, que reporta "MacIntel" + pantalla táctil
+    const esIOS =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (/android/i.test(ua)) {
+      // 👉 Sustituye por el ID de paquete de tu app en Google Play
+      window.location.href =
+        'https://play.google.com/store/apps/details?id=com.tudominio.miapp';
+    } else if (esIOS) {
+      // 👉 Sustituye por el ID de tu app en la App Store
+      window.location.href = 'https://apps.apple.com/app/id6744336564';
+    } else {
+      // Escritorio u otros: una página de respaldo (tu landing, por ejemplo)
+      window.location.href =
+        'https://reviblog.net/apps/encriptador-protege-tus-mensajes-con-encriptacion-segura/';
+    }
+  </script>
+</head>
+<body>
+  <p>Redirigiendo…</p>
+</body>
+</html>
